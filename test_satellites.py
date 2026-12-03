@@ -132,7 +132,7 @@ class Join(unittest.TestCase):
         for s in self.out:
             for t in s["transmitters"]:
                 self.assertIn(t["mode"], ("FM", "APRS"))
-                for hz in t["up"] + t["down"]:
+                for hz in (t["up"] or []) + t["down"]:  # a receive-only one has no uplink
                     self.assertTrue(sats.in_band(hz))
 
     def test_reentered_is_dropped(self):
@@ -207,7 +207,7 @@ class Curated(unittest.TestCase):
         t = so["transmitters"][0]
         self.assertEqual((t["mode"], t["up"], t["down"]), ("FM", [145925000, 145925000], [436888000, 436888000]))
         self.assertNotIn(101102, out)  # no elements for SO-132 here
-        self.assertEqual(report.get("curated: not in orbit or no elements"), len(sats.CURATED) - 2)
+        self.assertEqual(report.get("curated: not in orbit or no elements"), len(sats.CURATED) - 3)  # SO-131 (its fresh TLE), LilacSat-2 and the ISS are in orbit here
 
     def test_stale_tle_left_out(self):
         report = {}
@@ -254,7 +254,7 @@ class Curated(unittest.TestCase):
         self.assertFalse(set(sats.CURATED) & set(sats.SKIP))
         for n, c in sats.CURATED.items():
             self.assertTrue(0 < len(c["short"]) <= 16 and c["short"].isascii(), n)
-            self.assertTrue(c["src"].startswith("https://www.amsat.org/"), n)
+            self.assertTrue(c["src"].startswith(("https://www.amsat.org/", "https://www.ariss.org/")), n)
             for t in c["tx"]:
                 self.assertTrue(all(sats.in_band(f) for f in (t["up"] or []) + t["down"]), (n, t))
         self.assertLessEqual(len(sats.CURATED), sats.RADIO_MAX)
