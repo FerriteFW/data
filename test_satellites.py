@@ -207,7 +207,7 @@ class Curated(unittest.TestCase):
         t = so["transmitters"][0]
         self.assertEqual((t["mode"], t["up"], t["down"]), ("FM", [145925000, 145925000], [436888000, 436888000]))
         self.assertNotIn(101102, out)  # no elements for SO-132 here
-        self.assertEqual(report.get("curated: not in orbit or no elements"), len(sats.CURATED) - 3)  # SO-131 (its fresh TLE), LilacSat-2 and the ISS are in orbit here
+        self.assertEqual(report.get("curated: not in orbit or no elements"), len(sats.CURATED) - 3)  # SO-131 (its fresh TLE), CAS-3H (LilacSat-2) and the ISS are in orbit here
 
     def test_stale_tle_left_out(self):
         report = {}
