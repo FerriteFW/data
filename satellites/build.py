@@ -55,6 +55,7 @@ AMSAT_FM = "https://www.amsat.org/live-fm-satellites/"
 AMSAT_DIGI = "https://www.amsat.org/live-digipeater-satellites/"
 AMSAT_IMAGE = "https://www.amsat.org/image-transmitting-satellites/"
 AMSAT_UPCOMING = "https://www.amsat.org/upcoming-satellites/"
+ARISS_SSTV = "https://www.ariss.org/sstv.html"
 
 
 def _fm(up, down, desc, tone=None):
@@ -98,6 +99,8 @@ CURATED = {
     57180: {"short": "RS58S", "src": AMSAT_IMAGE, "tx": [_listen(435_290_000, "SSTV Robot36, occasional")]},
     67284: {"short": "RS83S", "src": AMSAT_IMAGE, "tx": [_listen(436_320_000, "SSTV, occasional")]},
     59112: {"short": "SONATE-2", "src": AMSAT_IMAGE, "tx": [_listen(145_880_000, "SSTV Martin M1, by schedule")]},
+    # The ISS's SSTV downlink during ARISS SSTV events (ferrite#266, Alex Dec 2, 2026); SatNOGS doesn't list it.
+    25544: {"short": "ISS", "src": ARISS_SSTV, "tx": [_listen(437_550_000, "SSTV downlink, during ARISS SSTV events")]},
 }
 
 # Left out though SatNOGS calls them alive: not on AMSAT's live FM or digipeater lists (Nov 2026), or their owner
@@ -109,6 +112,10 @@ SKIP = {
     22825: "AO-27: not on AMSAT's live FM list",
     36122: "XW-? (HOPE-1): not on AMSAT's live FM list",
 }
+
+# Single transmitters left out, by (NORAD number, downlink in Hz): the radio keeps five a satellite (SAT-2), so a
+# rarely-on one gives way. Alex, Dec 2, 2026 (ferrite#266): the ISS's SSTV downlink in place of its 70 cm APRS test.
+SKIP_TX = {(25544, 437_825_000): "ISS Mode U APRS test: rarely on; its place goes to the SSTV downlink"}
 
 # The names hams use (AMSAT's), where CelesTrak's name has no OSCAR alias to take.
 SHORT = {43017: "AO-91", 43678: "PO-101"}
@@ -337,6 +344,8 @@ def join(gp, transmitters, satellites, report=None, tles=()):
             drop("no elements")
         elif status.get(n, {}).get("status") != "in orbit":
             drop("not in orbit")
+        elif (n, (transmitter(t)["down"] or [0])[0]) in SKIP_TX:
+            drop("skipped (SKIP_TX)")
         else:
             add(n, transmitter(t))
     for n, c in CURATED.items():
