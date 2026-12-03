@@ -1,6 +1,6 @@
 """Build every source into out/: per-source tiles and index.json, a top-level index.json, CNAME.
 
-python3 build.py --cache DIR [--out out] [--download] [--force] [--only tafl|fcc|airports|repeaters|satellites|airlines|fixed]
+python3 build.py --cache DIR [--out out] [--download] [--force] [--only tafl|fcc|acma|airports|repeaters|satellites|airlines|fixed]
 """
 
 import argparse
@@ -17,6 +17,7 @@ import zipfile
 
 import common
 import landing
+from acma import build as acma
 from airlines import build as airlines
 from airports import build as airports
 from fcc import build as fcc
@@ -25,7 +26,7 @@ from repeaters import build as repeaters
 from satellites import build as satellites
 from tafl import build as tafl
 
-SOURCES = {"tafl": tafl, "fcc": fcc, "airports": airports, "repeaters": repeaters,
+SOURCES = {"tafl": tafl, "fcc": fcc, "acma": acma, "airports": airports, "repeaters": repeaters,
            "satellites": satellites, "airlines": airlines, "fixed": fixed}
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -177,7 +178,7 @@ def main():
     live = a.live.rstrip("/")
     for name in a.only or list(SOURCES):
         shutil.rmtree(os.path.join(a.out, name), ignore_errors=True)
-        # A big source with dated upstream files (TAFL, the FCC) keeps its published copy until they change.
+        # A big source with dated upstream files (TAFL, the FCC, the ACMA) keeps its published copy until they change.
         stamp = common.upstream_stamp(SOURCES[name].UPSTREAM) if hasattr(SOURCES[name], "UPSTREAM") else None
         if stamp and not a.force and published_stamp(live, name) == stamp:
             entry = keep_published(a.out, name, live)
