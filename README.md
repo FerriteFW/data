@@ -97,7 +97,7 @@ python3 build.py --cache ~/ferrite-data-cache --only tafl
 ## Fixed sets
 
 - `fixed/index.json` is the usual source index (`rows` is the set count, `tiles` is `{"US.json": sets, ...}`), plus `frequencies` and `regions` (per region: `file`, `name`, `sets`, `frequencies`, `splits`).
-- `fixed/<REGION>.json` (`format`: `fixed-1`), one per radio region: `US`, `CA`, `UK`, `EU`, `AU`, `NZ`, `JP`, `OTHER` (the same everywhere: international marine, aviation emergency, satellites; offered beside every region). Each is the checked-in region file plus `format`, `built`, `licence` and `attribution`; the keys are in [fixed/README.md](fixed/README.md).
+- `fixed/<REGION>.json` (`format`: `fixed-1`), one per radio region: `US`, `CA`, `UK`, `EU`, `AU`, `NZ`, `JP`, `OTHER` (the same everywhere: international marine, aviation emergency, satellites; offered beside every region), `CN`, `LA`, `PH`. Each is the checked-in region file plus `format`, `built`, `licence` and `attribution`; the keys are in [fixed/README.md](fixed/README.md).
 - Corrections come in through an issue form ([suggest one](https://github.com/FerriteFW/data/issues/new?template=fixed-set.yml)); `fixed/index.json`'s `corrections` is its link.
 - Built from the checked-in files, never downloaded; `build.py` checks them (keys, ids, names of 16 ASCII characters at most, frequencies the radio tunes, a source for every set) and fails on any problem.
 
