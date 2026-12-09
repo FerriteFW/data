@@ -7,6 +7,7 @@ Served at https://data.ferritefw.dev.
 
 - `tafl/`: Canada, from ISED's Spectrum Management System extract (the TAFL). Licence: Open Government Licence – Canada ([tafl/LICENCE-DATA.md](tafl/LICENCE-DATA.md)).
 - `fcc/`: US, from the FCC's ULS weekly files (Land Mobile – Private and Commercial). Public domain in the US ([fcc/LICENCE-DATA.md](fcc/LICENCE-DATA.md)).
+- `acma/`: Australia, from the ACMA's Register of Radiocommunications Licences (RRL), land mobile. Licence: the ACMA's licence to use the Register ([acma/LICENCE-DATA.md](acma/LICENCE-DATA.md)): "Based on Australian Communications and Media Authority information". Natural persons' names are never published (below).
 - `airports/`: the world's airport frequencies (108-137 MHz), from OurAirports. Public domain ([airports/LICENCE-DATA.md](airports/LICENCE-DATA.md)).
 - `repeaters/`: the world's operational analog FM amateur repeaters on 2 m, 1.25 m and 70 cm, from HearHam (user-contributed). Free to use in applications, per HearHam.com; no formal data licence ([repeaters/LICENCE-DATA.md](repeaters/LICENCE-DATA.md)).
 - `satellites/`: the amateur satellites a 2 m / 70 cm FM handheld can work or listen to: orbit elements from CelesTrak (public data, else SatNOGS DB's latest TLE), transponders from SatNOGS DB, and a short curated table of frequencies from AMSAT's pages. CC BY-SA 4.0, and the derived file is shared the same way ([satellites/LICENCE-DATA.md](satellites/LICENCE-DATA.md)).
@@ -16,7 +17,8 @@ Served at https://data.ferritefw.dev.
 - `build.py`: builds every source into `out/`.
 - `.forgejo/workflows/publish.yml`: the daily build, on Forgejo's runner at home (the FCC refuses GitHub's runners). Force-pushes `out/` to the `gh-pages` branch here.
   - Repeaters, airports and satellites are rebuilt every day.
-  - The TAFL and the FCC are rebuilt only when their upstream files change (a header-only check of Last-Modified, kept as `upstream` in the top-level index); otherwise their published copy is kept. `--force` builds everything.
+  - The TAFL, the FCC and the ACMA are rebuilt only when their upstream files change (a header-only check of Last-Modified, kept as `upstream` in the top-level index); otherwise their published copy is kept. `--force` builds everything.
+  - The ACMA regenerates its file every few hours, so Australia rebuilds every day.
   - `stats.csv` gets a line per source each time it is built, so the TAFL's and the FCC's lines mark their releases.
 - `.github/workflows/pages.yml`: the same by hand on GitHub, as a fallback (Canada and airports refresh; the FCC keeps its last copy).
 - `landing.py`: writes the landing page (`index.html`) from the build's index.
@@ -31,7 +33,7 @@ python3 build.py --cache ~/ferrite-data-cache --only tafl
 ```
 
 - Python 3.9 or newer, standard library only.
-- Downloads: TAFL 64 MB, FCC 505 MB (zips read in place, never unzipped), OurAirports about 15 MB of CSV, HearHam about 10 MB of JSON, CelesTrak and SatNOGS about 6 MB of JSON.
+- Downloads: TAFL 64 MB, FCC 505 MB, ACMA 72 MB (zips read in place, never unzipped), OurAirports about 15 MB of CSV, HearHam about 10 MB of JSON, CelesTrak and SatNOGS about 6 MB of JSON.
 - Keep the cache outside the repository.
 - About 1.5 minutes and 1.6 GB of memory (the FCC join).
 - A source that fails to build (a refused download) keeps its last published copy from data.ferritefw.dev, or is left out if there is none; the others still deploy.
@@ -68,6 +70,15 @@ python3 build.py --cache ~/ferrite-data-cache --only tafl
 - `stats.csv` (at the root): one line per source per build: `build_date`, `source`, `rows`, and for repeaters the raw feed's `feed_operational` (entries marked operational), `feed_max_id` (its highest id) and `feed_entries` (every entry); empty for the others.
   Each build carries the live site's earlier lines forward and adds its own (a rebuild the same day replaces that day's).
 - Rows are unique by name, frequency and position.
+
+## Australia (ACMA)
+
+- From `spectra_rrl.zip` (https://cdn.acma.gov.au/rrl/spectra_rrl.zip, linked from the RRL page's data download), read in place: `licence`, `client`, `device_details` and `site` joined on licence number, client number and site id.
+- Kept: granted (or granted, under modification) Land Mobile licences' transmitters in the bands, at a site with a position. Ambulatory licences without a site are left out.
+- Mode from the emission designator, as `common.mode`, except that composite FM emissions (F9W, G9W, F8W) count as analog: the ACMA's usual 12.5 kHz designator is 10K1F9W, analog voice with data signalling.
+- Category from the name's words (`common.category`), else the client type (government) or the ACMA's industry category.
+- Natural persons (the licence's cl. 8): a licensee's name is published only for government clients (types 1-4), companies and community groups with an ACN, and those without an ACN whose name has an organization word (club, brigade, Pty Ltd, council, ...) and no sign of a person (initials, `&`, "and", a trustee, a family). Every other row (people, client type 7, about 1,300 transmitters) keeps its frequency and mode under the name `name withheld`, its position rounded to 0.01 degree (about 1 km).
+- Nothing else about a client is published: no trading names, addresses, ABNs or contact details.
 
 ## Satellites
 
