@@ -1,0 +1,101 @@
+{
+  "region": "LA",
+  "name": "Latin America",
+  "sets": [
+    {
+      "id": "la-ham-calling",
+      "name": "Ham calling",
+      "displayName": "Amateur FM calling and APRS (IARU Region 2)",
+      "description": "IARU Region 2 FM calling frequencies and the 2 m APRS centre of activity; national band plans may differ. Amateur licence required to transmit.",
+      "category": "amateur",
+      "defaultPower": "Low",
+      "defaultBandwidth": "25kHz",
+      "defaultMode": "Analog",
+      "rxOnly": false,
+      "source": [
+        {"title": "IARU Region 2 band plan", "url": "https://www.iaru.org/wp-content/uploads/2020/10/IARU-Region-2-Band-plan.pdf", "date": "September 2020 edition; read 2026-12-08"}
+      ],
+      "frequencies": [
+        {"name": "10m FM 29.600", "rx": 29.6, "tx": 29.6},
+        {"name": "2m APRS", "rx": 144.39, "tx": 144.39, "note": "Packet data, 1200 baud"},
+        {"name": "2m APRS Carib", "rx": 145.01, "tx": 145.01, "note": "Protected for APRS in the Caribbean"},
+        {"name": "2m Call 146.520", "rx": 146.52, "tx": 146.52},
+        {"name": "23cm Call 1294.5", "rx": 1294.5, "tx": 1294.5}
+      ]
+    },
+    {
+      "id": "la-mx-uso-libre",
+      "name": "Uso libre MX",
+      "displayName": "Licence-free UHF handhelds (Mexico)",
+      "description": "Mexico's 14 licence-free UHF channels (the FRS channels 1-14): no concession or permit, for type-approved hand-portables with fixed antenna only, 0.5 W ERP, 12.5 kHz; no bases or repeaters.",
+      "category": "licence-free",
+      "countries": ["MX"],
+      "defaultPower": "Low",
+      "defaultBandwidth": "12.5kHz",
+      "defaultMode": "Analog",
+      "rxOnly": false,
+      "source": [
+        {"title": "IFT, Inventario de bandas de frecuencias de uso libre (citing SCT agreement, DOF 21 Aug 1998)", "url": "https://www.ift.org.mx/sites/default/files/contenidogeneral/espectro-radioelectrico/inventariodebandasdefrecuenciasdeusolibrev.pdf", "date": "October 2018 edition; read 2026-12-08"}
+      ],
+      "frequencies": [
+        {"name": "Canal 1", "rx": 462.5625, "tx": 462.5625},
+        {"name": "Canal 2", "rx": 462.5875, "tx": 462.5875},
+        {"name": "Canal 3", "rx": 462.6125, "tx": 462.6125},
+        {"name": "Canal 4", "rx": 462.6375, "tx": 462.6375},
+        {"name": "Canal 5", "rx": 462.6625, "tx": 462.6625},
+        {"name": "Canal 6", "rx": 462.6875, "tx": 462.6875},
+        {"name": "Canal 7", "rx": 462.7125, "tx": 462.7125},
+        {"name": "Canal 8", "rx": 467.5625, "tx": 467.5625},
+        {"name": "Canal 9", "rx": 467.5875, "tx": 467.5875},
+        {"name": "Canal 10", "rx": 467.6125, "tx": 467.6125},
+        {"name": "Canal 11", "rx": 467.6375, "tx": 467.6375},
+        {"name": "Canal 12", "rx": 467.6625, "tx": 467.6625},
+        {"name": "Canal 13", "rx": 467.6875, "tx": 467.6875},
+        {"name": "Canal 14", "rx": 467.7125, "tx": 467.7125}
+      ]
+    },
+    {
+      "id": "la-cl-alcance",
+      "name": "Alcance red CL",
+      "displayName": "Licence-free UHF handhelds (Chile)",
+      "description": "Chile's short-range handheld carriers at 462 and 467 MHz: certified equipment only, integral antenna, at most 500 mW radiated and no way to raise it, 12.5 kHz.",
+      "category": "licence-free",
+      "countries": ["CL"],
+      "defaultPower": "Low",
+      "defaultBandwidth": "12.5kHz",
+      "defaultMode": "Analog",
+      "rxOnly": false,
+      "source": [
+        {"title": "Subtel, Norma tecnica de equipos de alcance reducido (Res. Exenta 1985 of 2017, as amended by Res. 1517 of 2018 and 855 of 2019), art. 1 a)", "url": "https://www.subtel.gob.cl/wp-content/uploads/2019/10/Refundido_Res_1985_de_2017_2_855_2019.pdf", "date": "consolidated text, 2019; read 2026-12-08"}
+      ],
+      "frequencies": [
+        {"name": "462.5500", "rx": 462.55, "tx": 462.55},
+        {"name": "462.5625", "rx": 462.5625, "tx": 462.5625},
+        {"name": "462.5750", "rx": 462.575, "tx": 462.575},
+        {"name": "462.5875", "rx": 462.5875, "tx": 462.5875},
+        {"name": "462.6000", "rx": 462.6, "tx": 462.6},
+        {"name": "462.6125", "rx": 462.6125, "tx": 462.6125},
+        {"name": "462.6250", "rx": 462.625, "tx": 462.625},
+        {"name": "462.6375", "rx": 462.6375, "tx": 462.6375},
+        {"name": "462.6500", "rx": 462.65, "tx": 462.65},
+        {"name": "462.6625", "rx": 462.6625, "tx": 462.6625},
+        {"name": "462.6750", "rx": 462.675, "tx": 462.675},
+        {"name": "462.6875", "rx": 462.6875, "tx": 462.6875},
+        {"name": "462.7000", "rx": 462.7, "tx": 462.7},
+        {"name": "462.7125", "rx": 462.7125, "tx": 462.7125},
+        {"name": "462.7250", "rx": 462.725, "tx": 462.725},
+        {"name": "467.5625", "rx": 467.5625, "tx": 467.5625},
+        {"name": "467.5875", "rx": 467.5875, "tx": 467.5875},
+        {"name": "467.6125", "rx": 467.6125, "tx": 467.6125},
+        {"name": "467.6375", "rx": 467.6375, "tx": 467.6375},
+        {"name": "467.6625", "rx": 467.6625, "tx": 467.6625},
+        {"name": "467.6875", "rx": 467.6875, "tx": 467.6875},
+        {"name": "467.7125", "rx": 467.7125, "tx": 467.7125}
+      ]
+    }
+  ],
+  "splits": [
+    {"country": "MX", "what": "Licence-free UHF handhelds on the 14 FRS frequencies at 0.5 W ERP", "sets": ["la-mx-uso-libre"], "source": [{"title": "IFT, Inventario de bandas de frecuencias de uso libre", "url": "https://www.ift.org.mx/sites/default/files/contenidogeneral/espectro-radioelectrico/inventariodebandasdefrecuenciasdeusolibrev.pdf", "date": "October 2018 edition; read 2026-12-08"}]},
+    {"country": "CL", "what": "Licence-free certified handhelds on 22 carriers at 462 and 467 MHz, 500 mW", "sets": ["la-cl-alcance"], "source": [{"title": "Subtel, Norma tecnica de equipos de alcance reducido (consolidated)", "url": "https://www.subtel.gob.cl/wp-content/uploads/2019/10/Refundido_Res_1985_de_2017_2_855_2019.pdf", "date": "consolidated text, 2019; read 2026-12-08"}]}
+  ]
+}

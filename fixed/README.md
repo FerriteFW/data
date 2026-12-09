@@ -4,7 +4,7 @@ Hand-written, one file per radio region in `fixed/src/<REGION>.json`. The build 
 data.ferritefw.dev for Ferrite Console's library (Add from library › Fixed sets). Licence: CC0 1.0 (our own
 compilation of facts; every set names where its frequencies come from).
 
-Regions are the radio's: `US`, `CA`, `UK`, `EU`, `AU`, `NZ`, `JP`, `OTHER`.
+Regions are the radio's: `US`, `CA`, `UK`, `EU`, `AU`, `NZ`, `JP`, `OTHER`, `CN` (China), `LA` (Latin America), `PH` (Philippines).
 `OTHER` holds what is the same everywhere (international marine VHF, aviation emergency, satellites) and is offered
 in every region beside its own sets.
 

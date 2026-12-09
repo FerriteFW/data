@@ -17,7 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
 FORMAT = "fixed-1"
-REGIONS = ("US", "CA", "UK", "EU", "AU", "NZ", "JP", "OTHER")  # the radio's, in its order
+REGIONS = ("US", "CA", "UK", "EU", "AU", "NZ", "JP", "OTHER", "CN", "LA", "PH")  # the radio's, in its order
 CATEGORIES = ("amateur", "licence-free", "marine", "weather", "aviation", "rail", "emergency", "satellite",
               "business")
 POWERS = ("Low", "Mid", "High")

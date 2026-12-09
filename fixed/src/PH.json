@@ -1,0 +1,27 @@
+{
+  "region": "PH",
+  "name": "Philippines",
+  "sets": [
+    {
+      "id": "ph-ham-calling",
+      "name": "Ham calling",
+      "displayName": "Amateur FM calling (Philippines)",
+      "description": "PARA's national 2 m calling frequency and the IARU Region 3 10 m FM calling channel; amateur licence required to transmit.",
+      "category": "amateur",
+      "defaultPower": "Low",
+      "defaultBandwidth": "25kHz",
+      "defaultMode": "Analog",
+      "rxOnly": false,
+      "source": [
+        {"title": "PARA, Nets (2 m net on the PARA calling frequency)", "url": "https://para.org.ph/nets.html", "date": "read 2026-12-08"},
+        {"title": "IARU Region 3 band plan (R3-004 Rev. 2), 10 m and 2 m tables", "url": "https://iaru-r3.org/wp-content/uploads/2025/01/R3-004-Band-Plans-IARU-Region-3.pdf", "date": "Rev. 2, November 2024; read 2026-12-08"}
+      ],
+      "frequencies": [
+        {"name": "10m FM 29.600", "rx": 29.6, "tx": 29.6, "note": "IARU R3 international FM calling"},
+        {"name": "2m Call 144.740", "rx": 144.74, "tx": 144.74, "note": "PARA calling; Saturday net 1200Z"}
+      ]
+    }
+  ],
+  "splits": [
+  ]
+}
