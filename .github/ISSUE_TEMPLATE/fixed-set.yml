@@ -24,7 +24,7 @@ body:
     id: region
     attributes:
       label: Region
-      description: The radio's region (US, CA, UK, EU, AU, NZ, JP or OTHER). Console fills this in.
+      description: The radio's region (US, CA, UK, EU, AU, NZ, JP, OTHER, CN, LA or PH). Console fills this in.
       placeholder: CA
     validations:
       required: true
