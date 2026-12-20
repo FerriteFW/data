@@ -91,9 +91,9 @@ class Join(unittest.TestCase):
         self.by = {s["id"]: s for s in self.out}
 
     def test_who_is_kept(self):
-        # ISS, SO-50 and LilacSat-2 (APRS, and the curated FM transponder); AO-7 (linear/CW), FOX-1A (FM
-        # transponder off) and TEVEL2-4 (SKIP: unreliable) are not.
-        self.assertEqual(sorted(self.by), [25544, 27607, 40908])
+        # ISS, its SSTV record, SO-50 and LilacSat-2 (APRS, and the curated FM transponder); AO-7 (linear/CW),
+        # FOX-1A (FM transponder off) and TEVEL2-4 (SKIP: unreliable) are not.
+        self.assertEqual(sorted(self.by), [25544, 27607, 40908, sats.COPY_BASE + 25544])
         self.assertTrue(self.report.get("skipped (SKIP)"))
 
     def test_fields(self):
@@ -127,6 +127,33 @@ class Join(unittest.TestCase):
         first = self.by[25544]["transmitters"][0]
         self.assertEqual((first["mode"], first["tone"]), ("FM", "67.0"))  # the voice repeater first
         self.assertGreaterEqual(len(modes), 3)
+
+    def test_iss_sstv_record(self):
+        # Alex, Dec 20, 2026 (ferrite#623): the ISS's SSTV downlinks in a record of their own, its id no NORAD
+        # number, the ISS's elements; the ISS keeps its places for working it.
+        iss, sstv = self.by[25544], self.by[sats.COPY_BASE + 25544]
+        self.assertEqual((sstv["name"], sstv["short"]), ("ISS (ZARYA) SSTV", "ISS SSTV"))
+        self.assertEqual((sstv["elements"], sstv["tle"], sstv["status"]), (iss["elements"], iss["tle"], iss["status"]))
+        self.assertEqual([(t["up"], t["down"][0], t["desc"]) for t in sstv["transmitters"]],
+                         [(None, 145_800_000, "SSTV downlink, during ARISS SSTV events"),
+                          (None, 437_550_000, "SSTV downlink, during ARISS SSTV events")])
+        self.assertNotIn(437_550_000, [t["down"][0] for t in iss["transmitters"]])
+        self.assertTrue(sats.two_way(iss["transmitters"]))
+        self.assertGreater(sstv["id"], 999_999_999)
+        self.assertLess(sstv["id"], 2 ** 31)
+        # listen only: after every two-way satellite, first of the listen-only ones (by its source's number)
+        ids = [s["id"] for s in self.out]
+        self.assertEqual(ids[-1], sstv["id"])
+
+    def test_copy_goes_with_its_satellite(self):
+        sat_list = load("satnogs-satellites.json")
+        for s in sat_list:
+            if s["norad_cat_id"] == 25544:
+                s["status"] = "re-entered"
+        report = {}
+        out = sats.join(load("celestrak.json"), load("satnogs-transmitters.json"), sat_list, report)
+        self.assertFalse({25544, sats.COPY_BASE + 25544} & {s["id"] for s in out})
+        self.assertTrue(report.get("copy: its satellite isn't kept"))
 
     def test_no_linear_or_dead(self):
         for s in self.out:
@@ -207,7 +234,7 @@ class Curated(unittest.TestCase):
         t = so["transmitters"][0]
         self.assertEqual((t["mode"], t["up"], t["down"]), ("FM", [145925000, 145925000], [436888000, 436888000]))
         self.assertNotIn(101102, out)  # no elements for SO-132 here
-        self.assertEqual(report.get("curated: not in orbit or no elements"), len(sats.CURATED) - 3)  # SO-131 (its fresh TLE), CAS-3H (LilacSat-2) and the ISS are in orbit here
+        self.assertEqual(report.get("curated: not in orbit or no elements"), len(sats.CURATED) - 2)  # SO-131 (its fresh TLE) and CAS-3H (LilacSat-2) are in orbit here
 
     def test_stale_tle_left_out(self):
         report = {}
@@ -239,10 +266,11 @@ class Curated(unittest.TestCase):
                                     "tle2": l2 + str(sats._checksum(l2))}]
         out = sats.join(self.gp, load("satnogs-transmitters.json"), sat_list, {}, tles)
         ids = [s["id"] for s in out]
-        # HC1PX (67279, listen only) after SO-131 (101101), though its number is lower.
-        self.assertEqual(ids[-1], 67279)
-        self.assertEqual(ids[:-1], sorted(ids[:-1]))
-        self.assertTrue(all(sats.two_way(s["transmitters"]) for s in out[:-1]))
+        # HC1PX (67279, listen only) after SO-131 (101101), though its number is lower; the ISS's SSTV record
+        # (listen only) by its source's number, 25544, so before HC1PX.
+        self.assertEqual(ids[-2:], [sats.COPY_BASE + 25544, 67279])
+        self.assertEqual(ids[:-2], sorted(ids[:-2]))
+        self.assertTrue(all(sats.two_way(s["transmitters"]) for s in out[:-2]))
 
     def test_order_listen_after_two_way(self):
         two = sats._fm(145_000_000, 435_000_000, "a")
@@ -258,6 +286,11 @@ class Curated(unittest.TestCase):
             for t in c["tx"]:
                 self.assertTrue(all(sats.in_band(f) for f in (t["up"] or []) + t["down"]), (n, t))
         self.assertLessEqual(len(sats.CURATED), sats.RADIO_MAX)
+        for n, c in sats.COPIES.items():
+            self.assertTrue(n > 999_999_999 and c["of"] < 1_000_000_000 and n not in sats.CURATED, n)
+            self.assertTrue(0 < len(c["short"]) <= 16 and c["short"].isascii(), n)
+            self.assertTrue(all(sats.in_band(f) for t in c["tx"] for f in (t["up"] or []) + t["down"]), n)
+            self.assertLessEqual(len(c["tx"]), 5)
 
 
 class Output(unittest.TestCase):
@@ -266,12 +299,12 @@ class Output(unittest.TestCase):
         meta = {"source": "satellites", "build_date": "2026-10-31", "licence": "L", "attribution": "A"}
         with tempfile.TemporaryDirectory() as d:
             index = sats.write(d, "satellites", out, meta)
-            self.assertEqual(index["rows"], 3)
+            self.assertEqual(index["rows"], 4)
             text = open(os.path.join(d, "satellites", "sats.json"), encoding="utf-8").read()
             doc = json.loads(text)
             self.assertEqual(doc["format"], "satellites-1")
             self.assertLessEqual(doc["oldest_epoch"], doc["newest_epoch"])
-            self.assertEqual(len(doc["satellites"]), 3)
+            self.assertEqual(len(doc["satellites"]), 4)
             so = next(s for s in doc["satellites"] if s["id"] == 27607)
             self.assertEqual(so["transmitters"][0]["arm_tone"], "74.4")
             keys = sats.row_keys([text])

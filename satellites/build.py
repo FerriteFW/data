@@ -5,7 +5,7 @@ Orbits: CelesTrak's GP elements for the amateur group (OMM JSON); for a curated 
 SatNOGS DB's latest TLE (from Space-Track) when it is fresh. Transponders and status: SatNOGS DB, plus a curated
 table from AMSAT's frequency pages (CURATED: receive-only SSTV and FM downlinks, satellites SatNOGS lists without a
 workable transmitter) and a skip list (SKIP: satellites AMSAT doesn't list as working). Joined by NORAD catalogue
-number. One small file, satellites/sats.json (not tiles: a few dozen satellites).
+number; a second record for one satellite (COPIES: the ISS's SSTV downlinks) has an id of its own. One small file, satellites/sats.json (not tiles: a few dozen satellites).
 
 Run from the repository root: python3 -m satellites.build --cache DIR --out out [--download]
 """
@@ -99,8 +99,21 @@ CURATED = {
     57180: {"short": "RS58S", "src": AMSAT_IMAGE, "tx": [_listen(435_290_000, "SSTV Robot36, occasional")]},
     67284: {"short": "RS83S", "src": AMSAT_IMAGE, "tx": [_listen(436_320_000, "SSTV, occasional")]},
     59112: {"short": "SONATE-2", "src": AMSAT_IMAGE, "tx": [_listen(145_880_000, "SSTV Martin M1, by schedule")]},
-    # The ISS's SSTV downlink during ARISS SSTV events (ferrite#266, Alex Dec 2, 2026); SatNOGS doesn't list it.
-    25544: {"short": "ISS", "src": ARISS_SSTV, "tx": [_listen(437_550_000, "SSTV downlink, during ARISS SSTV events")]},
+}
+
+# A second record for a satellite: its own id (never a NORAD number), the source satellite's elements, status and
+# TLE (whose lines keep the source's catalogue number), only the transmitters listed here. Kept when the source is.
+# Alex, Dec 20, 2026: a second ISS record for SSTV, ferrite#623. The ISS's five places (SAT-2) go to working it
+# (the voice repeater, both crew V/V entries, APRS); its ARISS SSTV downlinks, which SatNOGS doesn't list, get a
+# record of their own, so Ferrite 0.9.17 decodes either one during a pass (SAT-14.1, ferrite#266). Every reader
+# keys satellites by id (Console's picks and refresh, the radio's per-satellite choices), so the copy can't share
+# 25544: COPY_BASE + the NORAD number, ten digits, above the nine the catalogue will ever use and inside a signed
+# 32-bit integer.
+COPY_BASE = 2_000_000_000
+COPIES = {
+    COPY_BASE + 25544: {"of": 25544, "name": "ISS (ZARYA) SSTV", "short": "ISS SSTV", "src": ARISS_SSTV, "tx": [
+        _listen(145_800_000, "SSTV downlink, during ARISS SSTV events"),
+        _listen(437_550_000, "SSTV downlink, during ARISS SSTV events")]},
 }
 
 # Left out though SatNOGS calls them alive: not on AMSAT's live FM or digipeater lists (Nov 2026), or their owner
@@ -115,7 +128,9 @@ SKIP = {
 
 # Single transmitters left out, by (NORAD number, downlink in Hz): the radio keeps five a satellite (SAT-2), so a
 # rarely-on one gives way. Alex, Dec 2, 2026 (ferrite#266): the ISS's SSTV downlink in place of its 70 cm APRS test.
-SKIP_TX = {(25544, 437_825_000): "ISS Mode U APRS test: rarely on; its place goes to the SSTV downlink"}
+# Dec 20, 2026: the SSTV downlink moved to its own record (COPIES), and the place it freed stays empty: the 70 cm
+# APRS test is rarely on, and an empty place costs nothing.
+SKIP_TX = {(25544, 437_825_000): "ISS Mode U APRS test: rarely on"}
 
 # The names hams use (AMSAT's), where CelesTrak's name has no OSCAR alias to take.
 SHORT = {43017: "AO-91", 43678: "PO-101"}
@@ -354,14 +369,25 @@ def join(gp, transmitters, satellites, report=None, tles=()):
             continue
         for tx in c["tx"]:
             add(n, dict(tx))
+    for n, c in COPIES.items():
+        if c["of"] not in kept:
+            drop("copy: its satellite isn't kept")
+            continue
+        kept[n] = [dict(tx) for tx in c["tx"]]
     out = []
-    # Two-way satellites first, then those only to listen to, each by NORAD number: Console 0.9.8 writes the
-    # file's first RADIO_MAX with no picking, so listening can never push out a satellite to work.
-    for n in sorted(kept, key=lambda n: (not two_way(kept[n]), n)):
-        g = elset[n]
-        short = CURATED[n]["short"] if n in CURATED else SHORT.get(n) or short_name(g["OBJECT_NAME"])
+    # Two-way satellites first, then those only to listen to, each by NORAD number (a copy by its source's, after
+    # it): Console 0.9.8 writes the file's first RADIO_MAX with no picking, so listening can never push out a
+    # satellite to work.
+    for n in sorted(kept, key=lambda n: (not two_way(kept[n]), COPIES[n]["of"] if n in COPIES else n, n)):
+        if n in COPIES:
+            c = COPIES[n]
+            g, name, short = elset[c["of"]], c["name"], c["short"]
+        else:
+            g = elset[n]
+            name = g["OBJECT_NAME"]
+            short = CURATED[n]["short"] if n in CURATED else SHORT.get(n) or short_name(g["OBJECT_NAME"])
         out.append({
-            "id": n, "name": g["OBJECT_NAME"], "short": short,
+            "id": n, "name": name, "short": short,
             "status": status_of(g, newest), "tle": tle_of(g), "elements": elements(g),
             "transmitters": sorted(kept[n], key=order),
         })
