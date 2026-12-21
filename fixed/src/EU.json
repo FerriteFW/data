@@ -571,7 +571,7 @@
       "id": "eu-de-freenet",
       "name": "Freenet",
       "displayName": "Freenet (Germany, 6 channels)",
-      "description": "German licence-free 149 MHz handheld voice channels (12.5 kHz), 1 W ERP; handhelds only, no repeaters or external antennas.",
+      "description": "German licence-free 149 MHz handheld voice channels (12.5 kHz), 1 W ERP (0.5 W within 10 km of the Belgian and Polish borders); handhelds only, no repeaters or external antennas.",
       "category": "licence-free",
       "countries": ["DE"],
       "defaultPower": "Low",
@@ -579,7 +579,7 @@
       "defaultMode": "Analog",
       "rxOnly": false,
       "source": [
-        {"title": "BNetzA Vfg. 45/2025, Allgemeinzuteilung 149.01875-149.11875 MHz (Freenet)", "url": "https://www.bundesnetzagentur.de/allgemeinzuteilungen", "date": "2025-10-01 (valid to 2035-09-30)"}
+        {"title": "BNetzA Vfg. 45/2025 (corrected by Mitt. 193/2025), Allgemeinzuteilung 149.01875-149.11875 MHz (Freenet)", "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/MobilfunkDectWlanCBFunk/vfg45_2025.pdf?__blob=publicationFile", "date": "2025-10-01 (valid to 2035-09-30), read 2026-12-20"}
       ],
       "frequencies": [
         {"name": "Freenet 1", "rx": 149.025, "tx": 149.025},
@@ -792,10 +792,53 @@
         {"name": "RHA68 K25", "rx": 71.6, "tx": 71.6},
         {"name": "RHA68 K26", "rx": 72.325, "tx": 72.325}
       ]
+    },
+    {
+      "id": "eu-cz-shared",
+      "name": "CZ Shared",
+      "displayName": "Czech shared voice channels (VO-R/16)",
+      "description": "Czech licence-exempt shared voice channels (analog or digital), 1 or 5 W ERP per channel; handhelds only: no fixed or mast antennas, no amplifiers or repeaters, equipment not modified.",
+      "category": "licence-free",
+      "countries": ["CZ"],
+      "defaultPower": "Low",
+      "defaultBandwidth": "12.5kHz",
+      "defaultMode": "Analog",
+      "rxOnly": false,
+      "source": [
+        {"title": "CTU general authorisation VO-R/16/05.2020-6 (shared frequencies 27-450 MHz), art. 2(3)", "url": "https://ctu.gov.cz/vseobecne-opravneni-c-vo-r16052020-6", "date": "2020-05-27, in force from 2020-07-01, read 2026-12-20"}
+      ],
+      "frequencies": [
+        {"name": "CZ 34.050", "rx": 34.05, "tx": 34.05, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 34.075", "rx": 34.075, "tx": 34.075, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 34.150", "rx": 34.15, "tx": 34.15, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 34.175", "rx": 34.175, "tx": 34.175, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 77.025", "rx": 77.025, "tx": 77.025, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 77.050", "rx": 77.05, "tx": 77.05, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 77.075", "rx": 77.075, "tx": 77.075, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 77.100", "rx": 77.1, "tx": 77.1, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 77.725", "rx": 77.725, "tx": 77.725, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 78.000", "rx": 78.0, "tx": 78.0, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 81.725", "rx": 81.725, "tx": 81.725, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 81.750", "rx": 81.75, "tx": 81.75, "note": "1 W ERP, 16 kHz occupied"},
+        {"name": "CZ 172.650", "rx": 172.65, "tx": 172.65, "note": "5 W ERP, 10 kHz occupied"},
+        {"name": "CZ 172.725", "rx": 172.725, "tx": 172.725, "note": "1 W ERP, 10 kHz occupied"},
+        {"name": "CZ 172.950", "rx": 172.95, "tx": 172.95, "note": "5 W ERP, 10 kHz occupied"},
+        {"name": "CZ 172.975", "rx": 172.975, "tx": 172.975, "note": "5 W ERP, 10 kHz occupied"},
+        {"name": "CZ 173.050", "rx": 173.05, "tx": 173.05, "note": "1 W ERP, 10 kHz occupied"},
+        {"name": "CZ 442.200", "rx": 442.2, "tx": 442.2, "note": "5 W ERP, 16 kHz occupied"},
+        {"name": "CZ 442.225", "rx": 442.225, "tx": 442.225, "note": "5 W ERP, 16 kHz occupied"},
+        {"name": "CZ 442.250", "rx": 442.25, "tx": 442.25, "note": "5 W ERP, 16 kHz occupied"},
+        {"name": "CZ 442.275", "rx": 442.275, "tx": 442.275, "note": "5 W ERP, 16 kHz occupied"},
+        {"name": "CZ 448.490", "rx": 448.49, "tx": 448.49, "note": "5 W ERP, 14 kHz occupied"},
+        {"name": "CZ 448.570", "rx": 448.57, "tx": 448.57, "note": "5 W ERP, 14 kHz occupied"},
+        {"name": "CZ 448.610", "rx": 448.61, "tx": 448.61, "note": "5 W ERP, 14 kHz occupied"},
+        {"name": "CZ 449.770", "rx": 449.77, "tx": 449.77, "note": "1 W ERP, 14 kHz occupied"},
+        {"name": "CZ 449.810", "rx": 449.81, "tx": 449.81, "note": "1 W ERP, 14 kHz occupied"}
+      ]
     }
   ],
   "splits": [
-    {"country": "DE", "what": "Freenet 149.025-149.1125 MHz and CB channels 41-80 licence-free; no 70 MHz amateur band in AFuV Anlage 1; Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": ["eu-de-freenet", "eu-de-cb-41-80"], "source": [{"title": "BNetzA Vfg. 45/2025, Allgemeinzuteilung 149.01875-149.11875 MHz (Freenet)", "url": "https://www.bundesnetzagentur.de/allgemeinzuteilungen", "date": "2025-10-01 (valid to 2035-09-30)"}, {"title": "BNetzA Vfg. 21/2021, Allgemeinzuteilung CB-Funk (channels 1-80)", "url": "https://www.bundesnetzagentur.de/allgemeinzuteilungen", "date": "2021 (valid to 2030-12-31)"}, {"title": "AFuV Anlage 1 (Germany: amateur frequency bands)", "url": "https://www.gesetze-im-internet.de/afuv_2005/anlage_1.html", "date": "read 2026-11"}, {"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},
+    {"country": "DE", "what": "Freenet 149.025-149.1125 MHz and CB channels 41-80 licence-free; no 70 MHz amateur band in AFuV Anlage 1; Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": ["eu-de-freenet", "eu-de-cb-41-80"], "source": [{"title": "BNetzA Vfg. 45/2025 (corrected by Mitt. 193/2025), Allgemeinzuteilung 149.01875-149.11875 MHz (Freenet)", "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/MobilfunkDectWlanCBFunk/vfg45_2025.pdf?__blob=publicationFile", "date": "2025-10-01 (valid to 2035-09-30), read 2026-12-20"}, {"title": "BNetzA Vfg. 21/2021, Allgemeinzuteilung CB-Funk (channels 1-80)", "url": "https://www.bundesnetzagentur.de/allgemeinzuteilungen", "date": "2021 (valid to 2030-12-31)"}, {"title": "AFuV Anlage 1 (Germany: amateur frequency bands)", "url": "https://www.gesetze-im-internet.de/afuv_2005/anlage_1.html", "date": "read 2026-11"}, {"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},
     {"country": "SE", "what": "Licence-exempt 31, 69, 155 (hunting/forestry), 156.000 and 444 MHz land mobile; amateur 70 cm is 432-438 MHz only, so the 7.6 MHz and French repeater systems do not apply", "sets": ["eu-se-jakt155", "eu-se-444", "eu-se-69", "eu-se-31"], "source": [{"title": "PTSFS 2025:1, PTS regulations on exemption from licensing (ch. 3)", "url": "https://pts.se/contentassets/b05c8a7d01a64783aafc6a19e1b78590/ptsfs-2025-1-foreskrifter-om-undantag-fran-tillstandsplikt-for-anvandning-av-vissa-radiosandare.pdf", "date": "2025-03-04"}]},
     {"country": "NO", "what": "KDR 444: six licence-free 444 MHz handheld channels (500 mW ERP, integrated antenna)", "sets": ["eu-no-kdr444"], "source": [{"title": "Nkom General Authorisations Regulations (fribruksforskriften), unofficial English translation, s. 40", "url": "https://nkom.no/english/frequency-licences", "date": "FOR-2018-06-28-1084"}]},
     {"country": "FI", "what": "RHA68: licence-exempt 67.5-72.3 MHz recreational/work channels (group E); 155.400-155.525 MHz is for tracking collars only (2 W, not voice)", "sets": ["eu-fi-rha68"], "source": [{"title": "Traficom Regulation 15 AV/2025M, s. 11.3 (RHA68)", "url": "https://www.traficom.fi/sites/default/files/media/regulation/M%C3%A4%C3%A4r%C3%A4ys%2015AV2025M.pdf", "date": "2025-03-27"}, {"title": "Traficom: Hunting and other recreational radio use", "url": "https://traficom.fi/en/communications/radio-licences-and-frequencies/frequency-planning-and-use/hunting-and-other", "date": "2025-11-19"}]},
@@ -807,7 +850,7 @@
     {"country": "CH", "what": "Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": [], "source": [{"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},
     {"country": "BG", "what": "Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": [], "source": [{"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},
     {"country": "HR", "what": "Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": [], "source": [{"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},
-    {"country": "CZ", "what": "Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": [], "source": [{"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},
+    {"country": "CZ", "what": "Licence-exempt shared voice channels at 34, 77-82, 172-173, 442 and 448-450 MHz (handhelds only); Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": ["eu-cz-shared"], "source": [{"title": "CTU general authorisation VO-R/16/05.2020-6 (shared frequencies 27-450 MHz), art. 2(3)", "url": "https://ctu.gov.cz/vseobecne-opravneni-c-vo-r16052020-6", "date": "2020-05-27, in force from 2020-07-01, read 2026-12-20"}, {"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},
     {"country": "HU", "what": "Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": [], "source": [{"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},
     {"country": "LU", "what": "Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": [], "source": [{"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},
     {"country": "MD", "what": "Inland waterways (RAINWAT): ships use the international VHF channels with ATIS identification", "sets": [], "source": [{"title": "RAINWAT Regional Arrangement on the Radiocommunication Service for Inland Waterways", "url": "https://fb.gv.at/dam/jcr:23bbec36-dd4c-4c66-a455-0d9dd6310982/rainwat-arrangement-eng.pdf", "date": "amended 2023-10-18"}]},

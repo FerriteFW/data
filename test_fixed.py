@@ -62,6 +62,20 @@ class TheFiles(unittest.TestCase):
         pmr = by["eu-pmr446"]["frequencies"]
         self.assertEqual((pmr[0]["rx"], pmr[7]["rx"]), (446.00625, 446.09375))
         self.assertTrue(by["us-noaa-wx"]["rxOnly"])
+        cb = [f["rx"] for f in by["us-cb"]["frequencies"]]
+        self.assertEqual((len(cb), cb[0], cb[22], cb[23], cb[39]), (40, 26.965, 27.255, 27.235, 27.405))
+        cz = [f["rx"] for f in by["eu-cz-shared"]["frequencies"]]
+        self.assertEqual(len(cz), 26)
+        self.assertIn(442.2, cz)
+        self.assertEqual([f["rx"] for f in by["eu-de-freenet"]["frequencies"]],
+                         [149.025, 149.0375, 149.05, 149.0875, 149.1, 149.1125])
+
+    def test_marine_in_channel_order(self):
+        # 1-28, then 60-88; the 10xx and 20xx simplex halves right after their duplex channel
+        by = {s["id"]: s for d in self.files for s in d["sets"]}
+        nums = [int(f["name"].split()[0][2:]) for f in by["other-marine-vhf"]["frequencies"]]
+        self.assertEqual(nums, sorted(nums, key=lambda n: (n % 1000, n // 1000)))
+        self.assertEqual(nums[:3], [1, 2, 3])
 
     def test_licence_free_sets_low_power_and_transmit(self):
         for d in self.files:
