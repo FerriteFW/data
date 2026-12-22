@@ -116,6 +116,19 @@ COPIES = {
         _listen(437_550_000, "SSTV downlink, during ARISS SSTV events")]},
 }
 
+# Seasonal, made-up satellites: added after the real ones (listen only, so last) while the build's UTC date is up to
+# and including "until", then gone from the next daily build; Console drops a satellite the file no longer has
+# from its picks. Alex, Dec 22, 2026: SANTA for Christmas, a low (about 550 km), fast (15.5 revs a day) polar orbit
+# so everyone gets several passes on Dec 24 and 25. Nothing transmits: the downlink is there to have a pass to
+# watch. Its id is ten digits below COPY_BASE (never a NORAD number); its TLE keeps 99999. Remove the entry after
+# Dec 26, 2026.
+SEASONAL = {
+    1_999_991_225: {"name": "SANTA (fictional)", "short": "SANTA", "until": datetime.date(2026, 12, 26),
+                    "tle": ("1 99999U 26999A   26358.00000000  .00000000  00000-0  00000-0 0 12246",
+                            "2 99999  90.0000 120.0000 0000001   0.0000  90.0000 15.50000000 12249"),
+                    "tx": [_listen(145_950_000, "Santa's sleigh (fictional: nothing to hear)")]},
+}
+
 # Left out though SatNOGS calls them alive: not on AMSAT's live FM or digipeater lists (Nov 2026), or their owner
 # says the transponders aren't reliable. Discord asked for TEVEL2 to go (Nov 19, 2026): nine places for one
 # unreliable transponder.
@@ -394,6 +407,20 @@ def join(gp, transmitters, satellites, report=None, tles=()):
     return out
 
 
+def seasonal(today):
+    """The SEASONAL satellites in season on today (a date, UTC), as join() writes a satellite."""
+    out = []
+    for n, c in sorted(SEASONAL.items()):
+        if today > c["until"]:
+            continue
+        g = omm_of_tle(*c["tle"], c["name"])
+        if g is None:
+            raise ValueError(f"SEASONAL {c['short']}: its TLE doesn't read")
+        out.append({"id": n, "name": c["name"], "short": c["short"], "status": "active", "tle": tle_of(g),
+                    "elements": elements(g), "transmitters": [dict(t) for t in c["tx"]]})
+    return out
+
+
 def row_keys(texts):
     """What a build adds or removes, for the Changes chart: satellites and their transmitters (not element
     drift, which changes every day)."""
@@ -435,6 +462,7 @@ def build(cache, download=False):
     gp, transmitters, satellites, tles = data
     dropped = {}
     sats = join(gp, transmitters, satellites, dropped, tles)
+    sats += seasonal(datetime.datetime.now(datetime.timezone.utc).date())
     print(f"satellites: {len(gp)} element sets, {len(transmitters)} transmitters, kept {len(sats)}, "
           f"dropped transmitters {dict(sorted(dropped.items()))}", flush=True)
     if len(sats) > RADIO_MAX:

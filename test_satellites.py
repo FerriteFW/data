@@ -315,5 +315,24 @@ class Output(unittest.TestCase):
         self.assertIs(build.SOURCES["satellites"], sats)
 
 
+
+class SeasonalTest(unittest.TestCase):
+    """SANTA (Dec 22, 2026): in the file up to and including its last day (UTC), gone the day after."""
+
+    def test_santa_in_season_then_gone(self):
+        import datetime
+        on = sats.seasonal(datetime.date(2026, 12, 26))
+        self.assertEqual([s["short"] for s in on], ["SANTA"])
+        s = on[0]
+        self.assertEqual(s["tle"][0][2:7], "99999")
+        self.assertEqual(s["elements"]["n"], 15.5)
+        self.assertTrue(s["elements"]["epoch"].startswith("2026-12-24"))
+        self.assertEqual([(t["up"], t["down"]) for t in s["transmitters"]], [(None, [145_950_000, 145_950_000])])
+        self.assertFalse(sats.two_way(s["transmitters"]))  # listen only: never in Console's default picks
+        self.assertNotIn(s["id"], sats.COPIES)
+        self.assertLess(s["id"], sats.COPY_BASE)
+        self.assertEqual(sats.seasonal(datetime.date(2026, 12, 27)), [])
+
+
 if __name__ == "__main__":
     unittest.main()
