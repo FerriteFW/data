@@ -6,8 +6,9 @@ name: Build and publish
 # Without it the build still runs and says it didn't publish.
 on:
   schedule:
-    - cron: "17 6 * * *" # daily: HearHam and OurAirports change often; TAFL and the FCC rebuild only when
-                         # their upstream files change (a header check; about weekly for the FCC)
+    - cron: "17 6 * * *" # daily: HearHam and OurAirports change often; TAFL, the FCC and the ACMA rebuild
+                         # only when their upstream files change (a header check; about weekly for the FCC,
+                         # every day for the ACMA, which regenerates its file every few hours)
   workflow_dispatch:
 
 concurrency:

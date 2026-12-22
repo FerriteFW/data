@@ -188,6 +188,8 @@ SHORT_NAME_REMOVE_WORDS = {
     "project", "projects", "unit", "units", "team", "teams", "area", "areas",
     # US filler
     "the", "dba", "lp", "llp", "pc", "pllc",
+    # Australian suffixes (ACMA): Pty Ltd, P/L, No Liability
+    "pty", "pl", "nl",
 }
 
 CANONICAL_TERMS = {
