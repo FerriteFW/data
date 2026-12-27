@@ -118,16 +118,9 @@ COPIES = {
 
 # Seasonal, made-up satellites: added after the real ones (listen only, so last) while the build's UTC date is up to
 # and including "until", then gone from the next daily build; Console drops a satellite the file no longer has
-# from its picks. Alex, Dec 22, 2026: SANTA for Christmas, a low (about 550 km), fast (15.5 revs a day) polar orbit
-# so everyone gets several passes on Dec 24 and 25. Nothing transmits: the downlink is there to have a pass to
-# watch. Its id is ten digits below COPY_BASE (never a NORAD number); its TLE keeps 99999. Remove the entry after
-# Dec 26, 2026.
-SEASONAL = {
-    1_999_991_225: {"name": "SANTA (fictional)", "short": "SANTA", "until": datetime.date(2026, 12, 26),
-                    "tle": ("1 99999U 26999A   26358.00000000  .00000000  00000-0  00000-0 0 12246",
-                            "2 99999  90.0000 120.0000 0000001   0.0000  90.0000 15.50000000 12249"),
-                    "tx": [_listen(145_950_000, "Santa's sleigh (fictional: nothing to hear)")]},
-}
+# from its picks. An id is ten digits below COPY_BASE (never a NORAD number); the TLE keeps 99999. Empty now: SANTA
+# (Dec 22 to 26, 2026: 90 degrees, 15.5 revs a day, listen only on 145.950) is in test_satellites.py, to copy from.
+SEASONAL = {}
 
 # Left out though SatNOGS calls them alive: not on AMSAT's live FM or digipeater lists (Nov 2026), or their owner
 # says the transponders aren't reliable. Discord asked for TEVEL2 to go (Nov 19, 2026): nine places for one

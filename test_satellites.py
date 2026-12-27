@@ -1,10 +1,12 @@
 """Tests for the satellites source: python3 -m unittest (from the repository root).
 Fixtures in fixtures/satellites/ are a few real CelesTrak and SatNOGS records, trimmed by hand."""
 
+import datetime
 import json
 import os
 import tempfile
 import unittest
+import unittest.mock
 
 import build
 from satellites import build as sats
@@ -317,10 +319,18 @@ class Output(unittest.TestCase):
 
 
 class SeasonalTest(unittest.TestCase):
-    """SANTA (Dec 22, 2026): in the file up to and including its last day (UTC), gone the day after."""
+    """A seasonal satellite (SANTA, Dec 22 to 26, 2026): in the file up to and including its last day (UTC), gone the
+    day after. Its entry left SEASONAL after Christmas; it lives here."""
+    SANTA = {"name": "SANTA (fictional)", "short": "SANTA", "until": datetime.date(2026, 12, 26),
+             "tle": ("1 99999U 26999A   26358.00000000  .00000000  00000-0  00000-0 0 12246",
+                     "2 99999  90.0000 120.0000 0000001   0.0000  90.0000 15.50000000 12249"),
+             "tx": [sats._listen(145_950_000, "Santa's sleigh (fictional: nothing to hear)")]}
 
+    def test_none_now(self):
+        self.assertEqual(sats.SEASONAL, {})
+
+    @unittest.mock.patch.dict(sats.SEASONAL, {1_999_991_225: SANTA})
     def test_santa_in_season_then_gone(self):
-        import datetime
         on = sats.seasonal(datetime.date(2026, 12, 26))
         self.assertEqual([s["short"] for s in on], ["SANTA"])
         s = on[0]
