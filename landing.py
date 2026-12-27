@@ -70,13 +70,13 @@ footer{{margin-top:40px;color:var(--mut);font-size:14px}}
 </ul>
 
 <h2>Updates</h2>
-<p>Rebuilt daily from each source's own public download: HearHam, OurAirports, CelesTrak and SatNOGS every day, the TAFL and the FCC when they publish new files. A source that can't be fetched keeps its last copy.</p>
+<p>Rebuilt daily from each source's own public download: HearHam, OurAirports, CelesTrak and SatNOGS every day, the TAFL, the FCC and the ACMA when they publish new files (the ACMA every few hours, so daily). A source that can't be fetched keeps its last copy.</p>
 
 <h2>Credits</h2>
 <ul>
 {credits}
 </ul>
-<p><small>Not an official product of ISED, the FCC, OurAirports, HearHam, CelesTrak or SatNOGS. For finding frequencies, not runways: never use it for navigation. Satellite elements age within days: refresh them.</small></p>
+<p><small>Not an official product of ISED, the FCC, the ACMA, OurAirports, HearHam, CelesTrak or SatNOGS. For finding frequencies, not runways: never use it for navigation. Satellite elements age within days: refresh them.</small></p>
 
 <footer>Scripts and issues: <a href="https://github.com/FerriteFW/data">github.com/FerriteFW/data</a> · <a href="https://ferritefw.dev">ferritefw.dev</a></footer>
 </main>
@@ -84,7 +84,8 @@ footer{{margin-top:40px;color:var(--mut);font-size:14px}}
 </html>
 """
 
-SHORT = {"tafl": "Canada: licensed sites (ISED TAFL)", "fcc": "US: licensed sites (FCC ULS)", "airports": "World: airport frequencies (OurAirports)",
+SHORT = {"tafl": "Canada: licensed sites (ISED TAFL)", "fcc": "US: licensed sites (FCC ULS)",
+         "acma": "Australia: licensed sites (ACMA RRL)", "airports": "World: airport frequencies (OurAirports)",
          "repeaters": "World: amateur repeaters (HearHam)",
          "satellites": "World: amateur FM satellites (CelesTrak, SatNOGS)",
          "airlines": "World: airline codes (Ferrite)",

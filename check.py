@@ -11,7 +11,7 @@ from airlines import build as airlines
 from fixed import build as fixed
 
 # airlines: the hand-written list (517 rows at its start); fewer than this means a truncated file.
-LEAST = {"tafl": 100000, "fcc": 500000, "airports": 15000, "repeaters": 8000, "satellites": 8, "airlines": 660,
+LEAST = {"tafl": 100000, "fcc": 500000, "acma": 25000, "airports": 15000, "repeaters": 8000, "satellites": 8, "airlines": 660,
          "fixed": 50}  # fixed: sets (73 at its start)
 
 top = json.load(open(f"{sys.argv[1]}/index.json"))
