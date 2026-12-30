@@ -332,12 +332,15 @@ class Rows:
 
     def __init__(self):
         self.rows = {}
+        self.artcc = {}  # Only Center frequencies have site and altitude details.
 
-    def add(self, name, lat, lon, f, m=None, mobile=False, t=None, k=BUSINESS, rpt=None):
+    def add(self, name, lat, lon, f, m=None, mobile=False, t=None, k=BUSINESS, rpt=None, artcc=None):
         """rpt: a repeater's (offset kHz, encode tone, decode tone), kept from the first listing. Returns whether
         the row is new."""
         lat, lon = round(lat, 5), round(lon, 5)
         key = (name, f, lat, lon)
+        if artcc is not None:
+            self.artcc.setdefault(key, artcc)
         old = self.rows.get(key)
         if old is None:
             self.rows[key] = [m, mobile, t, k, rpt]
@@ -375,6 +378,8 @@ class Rows:
                 r["s"] = "m"
             if t:
                 r["t"] = t
+            if self.artcc and (name, f, lat, lon) in self.artcc:
+                r["artcc"] = self.artcc[name, f, lat, lon]
             if rpt:
                 r["d"], r["pe"], r["pd"] = rpt
             out.setdefault(cell(lat, lon), []).append(r)
@@ -450,8 +455,11 @@ def columnar(rows):
     t = {"n": names, "c": [], "a": [], "o": [], "f": [], "m": [], "s": [], "tn": types, "t": [], "k": [],
          "d": [], "pn": tones, "pe": [], "pd": []}
     pa = po = pf = 0
-    for r in sorted(rows, key=lambda r: (r["l"][0], r["l"][1], r["f"], r["c"])):
+    ordered = sorted(rows, key=lambda r: (r["l"][0], r["l"][1], r["f"], r["c"]))
+    for i, r in enumerate(ordered):
         a, o, f = round(r["l"][0] * 1e5), round(r["l"][1] * 1e5), round(r["f"] * 2)
+        if "artcc" in r:
+            t.setdefault("artcc", {})[str(i)] = r["artcc"]
         t["c"].append(ix[r["c"]])
         t["a"].append(a - pa)
         t["o"].append(o - po)

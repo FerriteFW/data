@@ -84,7 +84,7 @@ footer{{margin-top:40px;color:var(--mut);font-size:14px}}
 </html>
 """
 
-SHORT = {"tafl": "Canada: licensed sites (ISED TAFL)", "fcc": "US: licensed sites (FCC ULS)", "airports": "World: airport frequencies (OurAirports)",
+SHORT = {"tafl": "Canada: licensed sites (ISED TAFL)", "fcc": "US: licensed sites (FCC ULS)", "airports": "World: airports (OurAirports) and US Centers (FAA)",
          "repeaters": "World: amateur repeaters (HearHam)",
          "satellites": "World: amateur FM satellites (CelesTrak, SatNOGS)",
          "airlines": "World: airline codes (Ferrite)",

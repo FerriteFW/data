@@ -193,6 +193,8 @@ def main():
             entry = keep_published(a.out, name, live)
             if entry:
                 top["sources"].append(entry)
+            elif name == "airports":
+                raise  # never publish without airports if both the refresh and the backup failed
             continue
         meta["build_date"] = today
         built.add(name)
