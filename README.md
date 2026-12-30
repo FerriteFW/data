@@ -7,7 +7,7 @@ Served at https://data.ferritefw.dev.
 
 - `tafl/`: Canada, from ISED's Spectrum Management System extract (the TAFL). Licence: Open Government Licence – Canada ([tafl/LICENCE-DATA.md](tafl/LICENCE-DATA.md)).
 - `fcc/`: US, from the FCC's ULS weekly files (Land Mobile – Private and Commercial). Public domain in the US ([fcc/LICENCE-DATA.md](fcc/LICENCE-DATA.md)).
-- `airports/`: the world's airport frequencies (108-137 MHz), from OurAirports. Public domain ([airports/LICENCE-DATA.md](airports/LICENCE-DATA.md)).
+- `airports/`: the world's airport frequencies (108-137 MHz), from OurAirports, plus US Center frequencies from FAA NASR. Public domain ([airports/LICENCE-DATA.md](airports/LICENCE-DATA.md)).
 - `repeaters/`: the world's operational analog FM amateur repeaters on 2 m, 1.25 m and 70 cm, from HearHam (user-contributed). Free to use in applications, per HearHam.com; no formal data licence ([repeaters/LICENCE-DATA.md](repeaters/LICENCE-DATA.md)).
 - `satellites/`: the amateur satellites a 2 m / 70 cm FM handheld can work or listen to: orbit elements from CelesTrak (public data, else SatNOGS DB's latest TLE), transponders from SatNOGS DB, and a short curated table of frequencies from AMSAT's pages. CC BY-SA 4.0, and the derived file is shared the same way ([satellites/LICENCE-DATA.md](satellites/LICENCE-DATA.md)).
 - `airlines/`: Ferrite's own list of airline codes (IATA, ICAO, short name) for the radio's ACARS display; written by hand, nothing downloaded. CC0 1.0, public domain ([airlines/LICENCE-DATA.md](airlines/LICENCE-DATA.md)).
@@ -31,10 +31,31 @@ python3 build.py --cache ~/ferrite-data-cache --only tafl
 ```
 
 - Python 3.9 or newer, standard library only.
-- Downloads: TAFL 64 MB, FCC 505 MB (zips read in place, never unzipped), OurAirports about 15 MB of CSV, HearHam about 10 MB of JSON, CelesTrak and SatNOGS about 6 MB of JSON.
+- Downloads: TAFL 64 MB, FCC 505 MB (zips read in place, never unzipped), OurAirports about 15 MB of CSV, FAA about 165 KB zipped, HearHam about 10 MB of JSON, CelesTrak and SatNOGS about 6 MB of JSON.
 - Keep the cache outside the repository.
 - About 1.5 minutes and 1.6 GB of memory (the FCC join).
-- A source that fails to build (a refused download) keeps its last published copy from data.ferritefw.dev, or is left out if there is none; the others still deploy.
+- A source that fails to build (a refused download) keeps its last published copy from data.ferritefw.dev, or is left out if there is none; the others still deploy. For airports, if the refresh and the published backup both fail, publication stops.
+
+### US Centers in the Airports tab
+
+`python3 -m airports.build --cache ~/ferrite-data-cache --out out --download` builds just the tiles and index.
+Run `python3 -m unittest` for the offline tests. The daily refresh checks the FAA's current subscription and
+reuses a cached `AFF.zip` for that effective date. The airport index gives `faa_effective` and `faa_url`.
+A bad cycle, layout or short feed keeps the last published airport bundle, including both sources.
+
+- Each AFF1 site supplies the Center ID, location name and coordinates. AFF3 gives its frequencies, sometimes
+  once per airport served. Keep one row per site and frequency. Never substitute an airport or Center location
+  for a missing remote site. Coverage includes Alaska, territories and offshore sites served by US Centers.
+- Keep ARTCC, remote communications air/ground (RCAG) and Center radar approach control (CERAP) assignments
+  from 118 to below 137 MHz with a published traffic altitude class. Skip guard (121.5), explicit terminal,
+  military operations area and data-only uses, inactive remarks and sites without usable coordinates.
+  AFF has no structured operational status or voice flag. Uncharted frequencies can be in use.
+- Console lists each site under the Center name followed by `CTR` (FAA ID for names over eight characters).
+  Frequency labels include the site, using initials for three or more words. For example, West Palm Beach
+  appears under `MIAMI CTR` with `WPB`. Console imports these as receive-only narrow AM and limits channel
+  names to 16 characters. Sites with the same name stay distinct by position.
+  The optional `artcc` field preserves full names and altitude classes. AFF supplies no sector number.
+  Airport listings can share a frequency with a nearby radio site. Distance to the site does not predict reception.
 
 ## Output
 
@@ -61,7 +82,10 @@ python3 build.py --cache ~/ferrite-data-cache --only tafl
     A tone is CTCSS in Hz with one decimal (`100.0`), or DCS as `D` and three octal digits (`D023`; `D023I` inverted).
     HearHam's own spellings (`100`, `151.4*`, `DCS 43`, `NAC293/100.0`) are read into these forms (`common.tone`); a value that's no standard tone is none.
     Missing when a tile has no tones.
-  - `tn`, `t`: the frequency's use (airports: `TWR`, `GND`, `ATIS`, `CTAF`, ...), as OurAirports writes it: `tn` lists the tile's uses once, `t` indexes it (-1: none). Missing when a source has none.
+  - `artcc` (airport tiles with US Center frequencies only): site details keyed by zero-based row number
+    in the encoded tile. For example, `"artcc":{"3":{"id":"ZMA","name":"MIAMI","site":"WEST PALM BEACH","altitude":"LOW"}}`.
+    The altitude class comes from AFF3 (`LOW`, `HIGH`, `LOW/HIGH` or `ULTRA-HIGH`). Readers can ignore this field.
+  - `tn`, `t`: the frequency's use (airports: `TWR`, `GND`, `ATIS`, `CTAF`, ...), as OurAirports writes it, or the site label for FAA Centers: `tn` lists the tile's uses once, `t` indexes it (-1: none). Missing when a source has none.
 - To read a tile: keep running sums of `a`, `o` and `f`; latitude = a / 1e5, longitude = o / 1e5, MHz = f / 2000.
 - Bands: 136-174 and 400-470 MHz; airports 108-137 MHz; repeaters 136-174, 219-225 and 400-470 MHz (output and input both).
 - Repeaters' `m` is 0 where HearHam says NFM, else unknown: its FM doesn't say how wide (12.5 kHz in Europe, 20 in North America).

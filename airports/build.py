@@ -1,4 +1,4 @@
-"""Airports: OurAirports' airband frequencies (108-137 MHz), one row per airport and frequency, tiled by field.
+"""Airports and US Center frequencies, tiled by field.
 
 Run from the repository root: python3 -m airports.build --cache DIR --out out [--download]
 """
@@ -12,6 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import common  # noqa: E402
+from airports import artcc  # noqa: E402
 
 BASE = "https://davidmegginson.github.io/ourairports-data/"
 PAGE = "https://ourairports.com/data/"
@@ -21,6 +22,7 @@ ATTRIBUTION = "Airport data from OurAirports (ourairports.com), public domain."
 LEVEL = 2  # small enough for 2-character fields
 
 AIRBAND = (108.0, 137.0)
+MIN_AIRPORT_ROWS = 20000
 
 
 def rows_of(path):
@@ -60,15 +62,22 @@ def build(cache, download=False):
         name, lat, lon = site
         rows.add(name, lat, lon, common.khz(mhz), t=r["type"].strip().upper() or None)
     print(f"airports: skipped {skipped}", flush=True)
+    if len(rows) < MIN_AIRPORT_ROWS:
+        raise ValueError("OurAirports coverage looks short")
+    centers, date, url = artcc.build(cache, download)
+    rows.rows.update(centers.rows)
+    rows.artcc.update(centers.artcc)
     meta = {
         "source": "airports",
-        "title": "World: airport frequencies from OurAirports",
+        "title": "World: airports (OurAirports) and US Centers (FAA)",
         "source_url": BASE,
         "source_page": PAGE,
         "source_date": datetime.date.today().isoformat(),  # updated nightly; the download date
         "licence": LICENCE,
         "licence_url": LICENCE_URL,
-        "attribution": ATTRIBUTION,
+        "attribution": f"{ATTRIBUTION} US Center frequencies from FAA NASR, effective {date}, public domain.",
+        "faa_url": url,
+        "faa_effective": date,
     }
     return rows, meta
 
